@@ -59,9 +59,14 @@ psclk <= TbClock; -- this will be the board clock 125MHz
 stimuli : process
 begin
     PSEN <= '0';
-    wait for 10 us;
-    -- TODO : in here, write some code to create PSEN signals which will rotate the the ADC_CLK a full 360 degrees from 
-    -- its starting location.  Then stop rotating.
+    psen_loop: for i in 0 to 447 loop
+        wait for 1 us;
+        wait until rising_edge(PSCLK);
+        PSEN <= '1';
+        wait until rising_edge(PSCLK);
+        PSEN <= '0';
+        report "Toggled PSEN " & integer'image(i);
+    end loop;
     wait; 
  end process;
 
